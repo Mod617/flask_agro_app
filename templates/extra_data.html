@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📝 Saisie des données supplémentaires — Répétition : {{ repetition.name }}</h2>
+
+<form method="post" action="{{ url_for('excel.save_extra', repetition_id=repetition.id) }}">
+  {% for genotype, plants in grouped.items() %}
+    <h3 style="margin-top:1.25rem;">Génotype : {{ genotype }}</h3>
+    <div style="overflow:auto;">
+      <table border="1" class="table-download">
+        <thead>
+          <tr>
+            <th>Plante</th>
+            <th>Leaf yield / plot (Kg)</th>
+            <th>Leaf yield (tagged) (Kg)</th>
+            <th>Edible biomass (Kg)</th>
+            <th>Perimeter weight (Kg)</th>
+            <th>Perimeter plants (Nb)</th>
+            <th>Moisture content (%)</th>
+            <th>Dry weight (Kg/ha)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in plants %}
+          <tr>
+            <td><strong>P{{ p.plant_number }}</strong></td>
+
+            <td><input type="number" step="0.01" name="p{{ p.id }}_leaf_yield_plot"   value="{{ p.leaf_yield_plot or '' }}"   /></td>
+            <td><input type="number" step="0.01" name="p{{ p.id }}_leaf_yield_tagged" value="{{ p.leaf_yield_tagged or '' }}" /></td>
+            <td><input type="number" step="0.01" name="p{{ p.id }}_edible_biomass"    value="{{ p.edible_biomass or '' }}"    /></td>
+            <td><input type="number" step="0.01" name="p{{ p.id }}_perimeter_weight"  value="{{ p.perimeter_weight or '' }}"  /></td>
+            <td><input type="number" step="1"    name="p{{ p.id }}_perimeter_plants"  value="{{ p.perimeter_plants or '' }}"  /></td>
+            <td><input type="number" step="0.01" name="p{{ p.id }}_moisture_content"  value="{{ p.moisture_content or '' }}"  /></td>
+            <td><input type="number" step="0.01" name="p{{ p.id }}_dry_weight"        value="{{ p.dry_weight or '' }}"        /></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endfor %}
+
+  <div style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+    <button type="submit" class="btn">💾 Enregistrer</button>
+    <a class="btn" href="{{ url_for('excel.download_file', repetition_id=repetition.id, mode='P1_P10') }}">⬇️ Télécharger Excel P1–P10</a>
+    <a class="btn" href="{{ url_for('excel.download_file', repetition_id=repetition.id, mode='P1_P5') }}">⬇️ Télécharger Excel P1–P5</a>
+    <a class="btn btn-secondary" href="{{ url_for('excel.download_list') }}">↩️ Retour</a>
+  </div>
+</form>
+{% endblock %}

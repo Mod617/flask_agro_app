@@ -1,0 +1,157 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Agro-Data" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Reset basique */
+        body, h1, h2, h3, p, ul, li { margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        nav a:hover {
+            color: #1abc9c;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1rem;
+            background: #ecf0f1;
+            border-top: 1px solid #ddd;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Flash messages */
+        .flash-messages {
+            margin-bottom: 1rem;
+        }
+        .flash {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .flash.success { background: #2ecc71; color: #fff; }
+        .flash.info    { background: #3498db; color: #fff; }
+        .flash.warning { background: #f39c12; color: #fff; }
+        .flash.danger  { background: #e74c3c; color: #fff; }
+
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: #fff !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .btn:hover { background: #2980b9; }
+        .btn-secondary { background: #7f8c8d; }
+        .btn-secondary:hover { background: #636e72; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 0.6rem;
+            text-align: center;
+        }
+        table th {
+            background: #34495e;
+            color: #fff;
+            font-weight: 600;
+        }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.3rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 Agro-Data</h1>
+        <nav>
+            {% if session.get("logged_in") %}
+                <a href="{{ url_for('repetition.select_repetition') }}">Répétition</a>
+                <a href="{{ url_for('data.data_entry') }}">Saisie</a>
+                <a href="{{ url_for('excel.download_list') }}">Excel</a>
+                <a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Connexion</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© {{ current_year if current_year else "2025" }} Agro-Data - Projet d'Ingénieur</p>
+    </footer>
+</body>
+</html>

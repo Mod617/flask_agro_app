@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📋 Sélectionner ou Créer une Répétition</h2>
+
+<form method="POST" action="{{ url_for('repetition.select_repetition') }}" class="form-card">
+    <label for="repetition_name">Nom de la répétition :</label>
+    <input type="text" name="repetition_name" id="repetition_name" placeholder="Ex : Répétition 1" required>
+
+    <button type="submit">Valider</button>
+</form>
+
+{% if repetitions %}
+    <h3>📂 Répétitions existantes</h3>
+    <ul>
+        {% for rep in repetitions %}
+            <li>
+                {{ rep.name }}
+                <a href="{{ url_for('repetition.use_existing_repetition', repetition_id=rep.id) }}">Utiliser</a>
+                
+                <!-- Formulaire de suppression individuelle -->
+                <form method="POST" action="{{ url_for('repetition.delete_repetition', repetition_id=rep.id) }}" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer cette répétition ?');">
+                    <button type="submit" style="color:red; background:none; border:none; cursor:pointer;">
+                        ❌ Supprimer
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <!-- 🔥 Bouton pour supprimer toutes les données -->
+    <form method="POST" action="{{ url_for('repetition.delete_all_data') }}" onsubmit="return confirm('⚠️ Voulez-vous vraiment supprimer TOUTES les données de la base ? Cette action est irréversible.');">
+        <button type="submit" style="margin-top:20px; background-color:red; color:white; padding:10px; border:none; cursor:pointer; border-radius:5px;">
+            🗑️ Supprimer toutes les données
+        </button>
+    </form>
+{% endif %}
+{% endblock %}

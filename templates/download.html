@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📂 Téléchargement des fichiers Excel</h2>
+
+<table border="1" class="table-download">
+    <tr>
+        <th>Nom de la répétition</th>
+        <th>Actions</th>
+    </tr>
+    {% for rep in repetitions %}
+    <tr>
+        <td>{{ rep.name }}</td>
+        <td style="display:flex; gap:.5rem; flex-wrap:wrap;">
+            <a href="{{ url_for('excel.download_file', repetition_id=rep.id, mode='P1_P5') }}" class="btn">
+                ⬇️ Télécharger P1 à P5
+            </a>
+            <a href="{{ url_for('excel.download_file', repetition_id=rep.id, mode='P1_P10') }}" class="btn">
+                ⬇️ Télécharger P1 à P10
+            </a>
+            <!-- Nouveau : saisie des 7 champs par plante P1..P10 -->
+            <a href="{{ url_for('excel.extra_form', repetition_id=rep.id) }}" class="btn btn-secondary">
+                📝 Compléter données par plante (P1–P10)
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🌱 Saisie des données - {{ repetition_name }}</h2>
+
+<form method="POST" action="{{ url_for('data.data_entry') }}" class="form-card" id="dataForm">
+    <label for="genotype">Nom du génotype :</label>
+    <input type="text" name="genotype" id="genotype" required>
+
+    {% for p in range(1, 6) %}
+        <fieldset>
+            <legend>Plant P{{ p }}</legend>
+
+            <label>Plant height (cm) :</label>
+            <input type="number" step="0.01" name="P{{ p }}_height" required>
+
+            <label>Stem girth (cm) :</label>
+            <input type="number" step="0.01" name="P{{ p }}_girth" required>
+
+            <label>Number of leaf :</label>
+            <input type="number" name="P{{ p }}_leaf_count" required>
+
+            <label>Leaf length on three leaves (cm) :</label>
+            <input type="text" name="P{{ p }}_leaf_lengths" required>
+
+            <label>Leaf width on three leaves (cm) :</label>
+            <input type="text" name="P{{ p }}_leaf_widths" required>
+
+            <label>Leaf area on three selected leaves (cm²) :</label>
+            <input type="text" name="P{{ p }}_leaf_areas" readonly placeholder="Calculé automatiquement">
+
+            <label>Petiole length on three leaves (cm) :</label>
+            <input type="text" name="P{{ p }}_petiole_lengths" required>
+
+            <label>Length of Branches (cm) :</label>
+            <input type="text" name="P{{ p }}_branch_lengths" required>
+
+            <label>Number of Branches :</label>
+            <input type="number" name="P{{ p }}_branch_count" required>
+
+            <label>Petiole thickness (mm) :</label>
+            <input type="text" name="P{{ p }}_petiole_thicknesses" required>
+        </fieldset>
+    {% endfor %}
+
+    <div style="margin-top: 15px;">
+        <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+        <button type="button" id="generateTestData" class="btn btn-warning">⚡ Générer données test</button>
+    </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    function randomFloat(min, max, decimals = 2) {
+        return (Math.random() * (max - min) + min).toFixed(decimals);
+    }
+
+    function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Calcul surface foliaire
+    function calculateArea(lengths, widths) {
+        return lengths.map((len, i) => (len * widths[i] * 0.75).toFixed(2));
+    }
+
+    // Bouton génération auto
+    document.getElementById("generateTestData").addEventListener("click", function() {
+        document.getElementById("genotype").value = "Genotype_" + randomInt(100, 999);
+
+        for (let p = 1; p <= 5; p++) {
+            const heights = randomFloat(50, 150);
+            const girths = randomFloat(1, 5);
+            const leafCount = randomInt(5, 20);
+            const leafLengths = [randomFloat(10, 20), randomFloat(10, 20), randomFloat(10, 20)];
+            const leafWidths = [randomFloat(4, 8), randomFloat(4, 8), randomFloat(4, 8)];
+            const leafAreas = calculateArea(leafLengths, leafWidths);
+            const petioleLengths = [randomFloat(2, 5), randomFloat(2, 5), randomFloat(2, 5)];
+            const branchLengths = [randomFloat(10, 50), randomFloat(10, 50), randomFloat(10, 50)];
+            const branchCount = randomInt(0, 5);
+            const petioleThickness = [randomFloat(1, 3), randomFloat(1, 3), randomFloat(1, 3)];
+
+            document.querySelector(`[name='P${p}_height']`).value = heights;
+            document.querySelector(`[name='P${p}_girth']`).value = girths;
+            document.querySelector(`[name='P${p}_leaf_count']`).value = leafCount;
+            document.querySelector(`[name='P${p}_leaf_lengths']`).value = leafLengths.join(", ");
+            document.querySelector(`[name='P${p}_leaf_widths']`).value = leafWidths.join(", ");
+            document.querySelector(`[name='P${p}_leaf_areas']`).value = leafAreas.join(", ");
+            document.querySelector(`[name='P${p}_petiole_lengths']`).value = petioleLengths.join(", ");
+            document.querySelector(`[name='P${p}_branch_lengths']`).value = branchLengths.join(", ");
+            document.querySelector(`[name='P${p}_branch_count']`).value = branchCount;
+            document.querySelector(`[name='P${p}_petiole_thicknesses']`).value = petioleThickness.join(", ");
+        }
+    });
+});
+</script>
+{% endblock %}
