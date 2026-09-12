@@ -6,8 +6,8 @@ import os
 SECRET_KEY = os.environ.get("SECRET_KEY") or "cle-secrete-developpement"
 
 # Authentification
-USERNAME = "Estève"
-PASSWORD = "Agro-Estève"
+USERNAME = "xxxxxx"
+PASSWORD = "xxxxxxxxxxxx"
 
 # Configuration de la base de données SQLite
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
